@@ -51,13 +51,17 @@ test('API 03 - Missing password returns validation error', async ({ request }) =
   expect(typeof body.error).toBe('string');
 });
 
+
 test('API 04 - Non-existing user returns 404', async ({ request }) => {
   const response = await request.get(`${api}/api/users/23`);
 
+  // Check HTTP status
   expect(response.status()).toBe(404);
 
+  // Check response body
   const body = await response.json();
 
-  expect(body).toHaveProperty('data');
-  expect(body.data).toBe(null);
+  // ReqRes currently returns an empty JSON object
+  expect(body).toEqual({});
 });
+
